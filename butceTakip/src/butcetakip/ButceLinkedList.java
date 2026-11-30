@@ -220,6 +220,17 @@ private void dosyayaKaydet(){
                 islem=islem.next;
             }
         }
+        public boolean limitAsiliyorMu(String kategori,double eklenecekTutar){
+            this.kategoriHarcamalariniHesapla();
+            KategoriNode kat=kategoriHead;
+            while(kat!= null){
+                if(kat.kategoriAdi.equalsIgnoreCase(kategori)){
+                    return kat.mevcutHarcama + eklenecekTutar >kat.aylikButce;
+                }
+                kat=kat.next;
+            }
+            return false;
+        }
         public void butceAsimKontrol(){ // kategorilimitBelirle ve kategoriharcamalarınıhesaplayı karşılaştırıp aşıldıysa uyarıyor
             this.kategoriHarcamalariniHesapla();
             KategoriNode current=kategoriHead;
@@ -259,8 +270,12 @@ private void dosyayaKaydet(){
             System.out.println("-------------------------------------------\n");
         }
         public void islemGuncelle(int guncellenecekId,double yeniTutar,String yeniAciklama){
-            if(yeniTutar<0){
-                System.out.println("Tutar negatif olamaz");
+            if(yeniTutar<=0){
+                System.out.println("Tutar 0 veya negatif olamaz");
+                return;
+            }
+            if(yeniTutar >200000){
+                System.out.println("Tek seferde 200 bin TL'den fazla değer girilemez");
                 return;
             }
             IslemNode temp=head;
@@ -268,6 +283,12 @@ private void dosyayaKaydet(){
             
             while(temp !=null){
                 if (temp.id == guncellenecekId){
+                    double fark = yeniTutar-temp.tutar;//harcamaya eklenecek yeni miktar
+                    boolean giderMi=temp.islemTuru.equalsIgnoreCase("Gider");
+                    if(giderMi && limitAsiliyorMu(temp.kategori,fark)){
+                        System.out.println("Limit aşılıyor,güncelleme yapılmadı");
+                        return;
+                    }
                     temp.tutar=yeniTutar;
                     temp.aciklama=yeniAciklama;
                     guncellendi=true;
