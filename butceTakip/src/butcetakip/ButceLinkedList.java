@@ -9,18 +9,31 @@
  */
 package butcetakip;
 import java.io.*;
+import java.util.Locale;
+import javax.swing.JOptionPane;
 
 public class ButceLinkedList {
     IslemNode head;
     KategoriNode kategoriHead;
     String dosyaAdi = "harcamalar.cml";
+    String kategoriDosyaAdi = "kategoriler.cml";
 
 public ButceLinkedList(){
     this.head= null;
     this.kategoriHead= null;
     this.dosyadanYukle();
+    this.kategorileriDosyadanYukle();
 }
 public void islemEkle(int id,double tutar,String tarih,String kategori, String aciklama,String islemTuru){
+    if(tutar <= 0) {
+        System.out.println("Hata: Tutar 0 veya negatif olamaz!");
+        return;
+    }
+    if(tutar > 200000){
+        System.out.println("Hata: Tek seferde 200 bin TL'den daha büyük bir değer girilemez");
+        JOptionPane.showMessageDialog(null, "Tek seferde 200 bin TL'den daha büyük bir değer girilemez!", "Hatalı Giriş" , JOptionPane.WARNING_MESSAGE);
+        return;
+    }
     IslemNode yeniIslem = new IslemNode(id,tutar,tarih,kategori,aciklama,islemTuru);
     if (head == null){
         head = yeniIslem;
@@ -103,6 +116,41 @@ private void dosyayaKaydet(){
         }  catch (IOException | NumberFormatException e){
         System.out.println("dosya okunamadı"+e.getMessage());}
         }
+        public void kategorileriDosyayaKaydet() {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(kategoriDosyaAdi))){
+                KategoriNode current = kategoriHead;
+                while (current != null){
+                   
+                    writer.write(current.kategoriAdi + "," + current.aylikButce);
+                    writer.newLine();
+                    current = current.next;
+                }
+                } catch (IOException e){
+                        System.out.println("Kategori dosyasi kaydedilmedi:" + e.getMessage());
+                        }
+            }
+        public void kategorileriDosyadanYukle(){
+            File dosya = new File(kategoriDosyaAdi);
+            if(!dosya.exists()) return;
+            try (BufferedReader reader = new BufferedReader(new FileReader(dosya))) {
+                String satir;
+                while ((satir = reader.readLine()) != null){
+                    String[] parcalar = satir.split(",");
+                    if(parcalar.length == 2){
+                        KategoriNode yeniKat = new KategoriNode(parcalar[0],Double.parseDouble(parcalar[1]));
+                        if(kategoriHead == null){
+                            kategoriHead = yeniKat;
+                        }else{
+                            KategoriNode temp = kategoriHead;
+                            while (temp.next != null) temp = temp.next;
+                            temp.next = yeniKat;
+                        }
+                    }
+                }
+            } catch (IOException | NumberFormatException e) {
+                System.out.println("Kategori dosyasi okunamadi:" + e.getMessage());
+            }
+        }
         public void sirala(){
             if(head == null || head.next == null) return;
             boolean degisken;
@@ -140,15 +188,23 @@ private void dosyayaKaydet(){
             }
             System.out.println("-------------------\n");
         }
+        public void kategoriEkle(String kategoriAdi, double aylikButce){
+            if(aylikButce<0){
+        
         public void kategoriLimitBelirle(String kategoriAdi,double aylikButce){  //  kategorilerimizin sınırını kaydediyor 
-            if(aylikButce<0){ // butcemiz 0 dan küçükse returnden sonrasını çalıstrma 
-                System.out.println("butce negatif olamaz");
+            if(aylikButce < 0){ // butcemiz 0 dan küçükse returnden sonrasını çalıstrma 
+                System.out.println("butce  negatif olamaz");
                 return;
             }
-            KategoriNode yeniKategori=new KategoriNode(kategoriAdi,aylikButce); // yeni düğüm oluşuyor
-            yeniKategori.next=kategoriHead; // listenin şuanki ilk düğümünü göstersin
-            kategoriHead=yeniKategori; // listenin başı artık yeni düğüm
-            System.out.println(kategoriAdi + " kategorisi " + aylikButce + " TL bütçeye eklendi ");
+            KategoriNode  yeniKategori = new KategoriNode(kategoriAdi,aylikButce);
+            yeniKategori.next = kategoriHead;
+            kategoriHead=yeniKategori;
+            KategoriNode yeniKategori = new  KategoriNode(kategoriAdi,aylikButce); // yeni düğüm oluşuyor
+            yeniKategori.next= kategoriHead;// listenin şuanki ilk düğümünü göstersin
+            kategoriHead=yeniKategori;// listenin başı artık yeni düğüm
+            System.out.println(kategoriAdi + "kategorisi " + aylikButce + "TL bütçeye  eklendi.");
+        
+        
         }
         private void kategoriHarcamalariniHesapla(){ //gerçekte ne kadar harcadığını buluyor
             KategoriNode kat = kategoriHead;
