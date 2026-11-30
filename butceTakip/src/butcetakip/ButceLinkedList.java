@@ -188,23 +188,16 @@ private void dosyayaKaydet(){
             }
             System.out.println("-------------------\n");
         }
-        public void kategoriEkle(String kategoriAdi, double aylikButce){
-            if(aylikButce<0){
-        
         public void kategoriLimitBelirle(String kategoriAdi,double aylikButce){  //  kategorilerimizin sınırını kaydediyor 
             if(aylikButce < 0){ // butcemiz 0 dan küçükse returnden sonrasını çalıstrma 
                 System.out.println("butce  negatif olamaz");
                 return;
             }
-            KategoriNode  yeniKategori = new KategoriNode(kategoriAdi,aylikButce);
-            yeniKategori.next = kategoriHead;
-            kategoriHead=yeniKategori;
             KategoriNode yeniKategori = new  KategoriNode(kategoriAdi,aylikButce); // yeni düğüm oluşuyor
             yeniKategori.next= kategoriHead;// listenin şuanki ilk düğümünü göstersin
             kategoriHead=yeniKategori;// listenin başı artık yeni düğüm
-            System.out.println(kategoriAdi + "kategorisi " + aylikButce + "TL bütçeye  eklendi.");
-        
-        
+            System.out.println(kategoriAdi + " kategorisi " + aylikButce + " TL bütçeye  eklendi.");
+            this.kategorileriDosyayaKaydet();
         }
         private void kategoriHarcamalariniHesapla(){ //gerçekte ne kadar harcadığını buluyor
             KategoriNode kat = kategoriHead;
