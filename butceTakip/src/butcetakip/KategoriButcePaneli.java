@@ -21,6 +21,7 @@ public class KategoriButcePaneli extends JPanel{
         this.butcem=butcem;
         setLayout(new BorderLayout(10,10));
         setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+        setBackground(TemaStili.LAVANTA_ZEMIN);
         
       JPanel ustPanel=new JPanel(new FlowLayout(FlowLayout.LEFT,10,5));
       ustPanel.setBorder(BorderFactory.createTitledBorder("Kategori Aylık Bütçe Limiti Belirle"));
@@ -32,6 +33,12 @@ public class KategoriButcePaneli extends JPanel{
       txtAylikLimit=new JTextField(10);
       JButton btnLimitKaydet=new JButton("Limiti Kaydet/ Güncelle");
       JButton btnAsimKontrol= new JButton("Bütçe Aşım Kontrolü Yap");
+      
+      ustPanel.setBackground(Color.WHITE);
+      TemaStili.comboSusle(cmbKategori);
+      TemaStili.kutuSusle(txtAylikLimit);
+      TemaStili.butonSusle(btnLimitKaydet, TemaStili.LACIVERT_KOYU, TemaStili.LACIVERT_ORTA);
+      TemaStili.butonSusle(btnAsimKontrol, TemaStili.MOR_ANA, TemaStili.MOR_HOVER);
       
       ustPanel.add(new JLabel("Kategori:"));
       ustPanel.add(cmbKategori);
@@ -51,7 +58,9 @@ public class KategoriButcePaneli extends JPanel{
           }
       };
       JTable kategoriTablosu=new JTable(kategoriTabloModeli);
-      add(new JScrollPane(kategoriTablosu), BorderLayout.CENTER);
+      JScrollPane scrollPane = new JScrollPane(kategoriTablosu);
+      TemaStili.tabloSusle(kategoriTablosu, scrollPane);
+      add(scrollPane,BorderLayout.CENTER);
       
       btnLimitKaydet.addActionListener(e-> kategoriLimitiKaydet());
       btnAsimKontrol.addActionListener(e-> asimKontroluGoster());
