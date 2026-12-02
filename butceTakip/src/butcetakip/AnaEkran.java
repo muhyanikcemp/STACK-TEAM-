@@ -148,6 +148,24 @@ public class AnaEkran  extends JFrame{
             if (aciklama.isEmpty()){
                 aciklama="-";
         }
+            if (tutar<=0){
+                JOptionPane.showMessageDialog(this, "Tutar 0 veya negatif olamaz!","Hatalı Giriş", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            
+            //eklenen metodu kullanalım
+            if(islemTuru.equalsIgnoreCase("Gider") && butcem.limitAsiliyorMu(kategori, tutar)){
+                int onay= JOptionPane.showConfirmDialog(
+                        this,
+                        kategori+"kategorisi için belirlediğiniz aylık bütçe limiti aşılıyor!\nYine de işlemi eklemek istiyor musunuz?",
+                        "Bütçe Limit Uyarısı",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.WARNING_MESSAGE
+                        );
+                if (onay!= JOptionPane.YES_NO_OPTION){
+                    return;
+                }
+            }
         int yeniId= siradakiIdyiBul();
         butcem.islemEkle(yeniId, tutar, tarih, kategori, aciklama, islemTuru);
         

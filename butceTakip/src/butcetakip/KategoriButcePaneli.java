@@ -64,6 +64,7 @@ public class KategoriButcePaneli extends JPanel{
       
       btnLimitKaydet.addActionListener(e-> kategoriLimitiKaydet());
       btnAsimKontrol.addActionListener(e-> asimKontroluGoster());
+      limitleriGuncelle();
       
     }
     
@@ -87,17 +88,10 @@ public class KategoriButcePaneli extends JPanel{
                 }
                 temp=temp.next;
             }
-            if(!bulundu){
-                KategoriNode yeniNode=new KategoriNode(secilenKategori,limit);
-                if (butcem.kategoriHead==null){
-                    butcem.kategoriHead=yeniNode;
-                }else {
-                    KategoriNode current=butcem.kategoriHead;
-                    while (current.next != null){
-                        current= current.next;
-                    }
-                    current.next=yeniNode;
-                }
+            if (!bulundu){
+                butcem.kategoriLimitBelirle(secilenKategori,limit);
+            }else {
+                butcem.kategorileriDosyayaKaydet();
             }
             txtAylikLimit.setText("");
             limitleriGuncelle();
