@@ -200,36 +200,39 @@ private void dosyayaKaydet(){
             this.kategorileriDosyayaKaydet();
         }
         private void kategoriHarcamalariniHesapla(){ //gerçekte ne kadar harcadığını buluyor
-            KategoriNode kat = kategoriHead;
-            while(kat!=null){
-                kat.mevcutHarcama = 0;
-                kat=kat.next;
+            //eski hesabın üstüneeklenmesin diye tüm kategorilerin harcamalarını sıfırla
+            KategoriNode suankiKategori = kategoriHead;
+            while(suankiKategori!=null){
+                suankiKategori.mevcutHarcama = 0;
+                suankiKategori=suankiKategori.next;
             }
+            // işlem listesini baştan sona gez
             IslemNode islem =head;
             while(islem!=null){
-                if(islem.islemTuru.equalsIgnoreCase("Gider")){
-                    kat = kategoriHead;
-                    while(kat!=null){
-                        if(kat.kategoriAdi.equalsIgnoreCase(islem.kategori)){
-                            kat.mevcutHarcama += islem.tutar;
-                            break;
+                if(islem.islemTuru.equalsIgnoreCase("Gider")){// gelirler harcama sayılmaz sadece giderlerle ilgileniyoruz
+                    //bu giderlerin kategorisini kategori listesinde ara
+                    suankiKategori = kategoriHead;
+                    while(suankiKategori!=null){
+                        if(suankiKategori.kategoriAdi.equalsIgnoreCase(islem.kategori)){
+                            suankiKategori.mevcutHarcama += islem.tutar; //tutarı o kategorinin harcamasına ekle
+                            break; 
                         }
-                        kat =kat.next;
+                        suankiKategori =suankiKategori.next;
                     }
                 }
                 islem=islem.next;
             }
         }
         public boolean limitAsiliyorMu(String kategori,double eklenecekTutar){
-            this.kategoriHarcamalariniHesapla();
-            KategoriNode kat=kategoriHead;
+            this.kategoriHarcamalariniHesapla(); //önce her kategorinin güncel harcamasını hesaplıyoruz
+            KategoriNode kat=kategoriHead; // kategori listesinin başından başlıyoruz 
             while(kat!= null){
-                if(kat.kategoriAdi.equalsIgnoreCase(kategori)){
+                if(kat.kategoriAdi.equalsIgnoreCase(kategori)){ // kategoriyi bulduk (boolean deger dönderiyor
                     return kat.mevcutHarcama + eklenecekTutar >kat.aylikButce;
                 }
                 kat=kat.next;
             }
-            return false;
+            return false; // limit yoksa
         }
         public void butceAsimKontrol(){ // kategorilimitBelirle ve kategoriharcamalarınıhesaplayı karşılaştırıp aşıldıysa uyarıyor
             this.kategoriHarcamalariniHesapla();
@@ -270,6 +273,7 @@ private void dosyayaKaydet(){
             System.out.println("-------------------------------------------\n");
         }
         public void islemGuncelle(int guncellenecekId,double yeniTutar,String yeniAciklama){
+            // gecersiz tutarları en başta kabul etme
             if(yeniTutar<=0){
                 System.out.println("Tutar 0 veya negatif olamaz");
                 return;
@@ -279,8 +283,8 @@ private void dosyayaKaydet(){
                 return;
             }
             IslemNode temp=head;
-            boolean guncellendi=false;
-            
+            boolean guncellendi=false; // henüz bir şey güncellemediğimiz için false
+            //işlem listesinde ıd si eşleşen işlemi ara
             while(temp !=null){
                 if (temp.id == guncellenecekId){
                     double fark = yeniTutar-temp.tutar;//harcamaya eklenecek yeni miktar
@@ -289,9 +293,10 @@ private void dosyayaKaydet(){
                         System.out.println("Limit aşılıyor,güncelleme yapılmadı");
                         return;
                     }
+                    //işlemi güncelle
                     temp.tutar=yeniTutar;
                     temp.aciklama=yeniAciklama;
-                    guncellendi=true;
+                    guncellendi=true;  // eski bayrağı kaldır güncellendi
                     break;
                 }
                 temp =temp.next;
