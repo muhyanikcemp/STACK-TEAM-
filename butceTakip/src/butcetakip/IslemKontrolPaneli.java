@@ -4,6 +4,7 @@
  */
 package butcetakip;
 
+import java.awt.Color;
 import java.awt.FlowLayout;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -32,6 +33,11 @@ public class IslemKontrolPaneli extends JPanel {
         });
         JButton btnSirala=new JButton("Tutara Göre Sırala");
         JButton btnSil=new JButton("Seçili işlemi sil");
+        
+        setOpaque(false);
+        TemaStili.comboSusle(cmbFiltre);
+        TemaStili.butonSusle(btnSirala, TemaStili.MOR_ANA, TemaStili.MOR_HOVER);
+        TemaStili.butonSusle(btnSil, TemaStili.SIL_KIRMIZI, TemaStili.SIL_HOVER);
         
         add(new JLabel("Kategori Filtresi:"));
         add(cmbFiltre);
