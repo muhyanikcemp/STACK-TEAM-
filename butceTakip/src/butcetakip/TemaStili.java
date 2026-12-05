@@ -88,6 +88,34 @@ public class TemaStili {
         UIManager.put("TabbedPane.shadow", KENARLIK_MOR);
         UIManager.put("TabbedPane.darkShadow", KENARLIK_MOR);
         UIManager.put("TabbedPane.borderHightlightColor", KENARLIK_MOR);
+           
+        
+        //uyarı ve güncelleme pencereleri için temamız
+        UIManager.put("OptionPane.background", LAVANTA_ZEMIN);
+        UIManager.put("Panel.background", LAVANTA_ZEMIN); 
+        UIManager.put("OptionPane.messageForeground", LACIVERT_KOYU);
+        UIManager.put("OptionPane.messageFont", FONT_NORMAL);
+        UIManager.put("OptionPane.buttonFont", FONT_KALIN);
+        UIManager.put("OptionPane.sameSizeButtons", true);
+        UIManager.put("OptionPane.border", new EmptyBorder(16,20,16,20));
+        UIManager.put("Label.foreground", LACIVERT_KOYU);
+        UIManager.put("Label.font", FONT_KALIN);
+        
+        //Türkçe buton
+        UIManager.put("OptionPane.yesButtonText", "Evet");
+        UIManager.put("OptionPane.noButtonText", "Hayır");
+        UIManager.put("OptionPane.okButtonText", "Tamam");
+        UIManager.put("OptionPane.cancelButtonText", "İptal");       
+
+        UIManager.put("ButtonUI","javax.swing.plaf.basic.BasicButtonUI");
+        UIManager.put("Button.background",LACIVERT_KOYU);
+        UIManager.put("Button.foreground", Color.WHITE);
+        UIManager.put("Button.font", FONT_KALIN);
+        UIManager.put("Button.selecet", LACIVERT_ORTA);
+        UIManager.put("Button.focus", new Color(0,0,0,0));
+        UIManager.put("Button.border", new EmptyBorder(8,22,8,22));        
+                
+                
     }
     
     public static void sekmeSusle(JTabbedPane sekmeler){

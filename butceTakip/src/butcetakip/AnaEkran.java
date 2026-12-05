@@ -37,7 +37,7 @@ public class AnaEkran  extends JFrame{
     }
     private void arayuzuHazirla(){
         setTitle("Kişisel Bütçe ve Harcama Takibi");
-        setSize(850,520);   
+        setSize(980,560);   
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
@@ -46,21 +46,14 @@ public class AnaEkran  extends JFrame{
         JPanel ustBanner = new JPanel(new BorderLayout());
         ustBanner.setBackground(TemaStili.LACIVERT_KOYU);
         ustBanner.setBorder(new EmptyBorder(14,22,14,22));
+        
         JLabel lblUygulamaBaslik = new JLabel("Kişisel Bütçe ve Harcama Takibi");
-        lblUygulamaBaslik.setFont(TemaStili.FONT_UST_BASLIK);
-        ustBanner.setForeground(Color.WHITE);
+        lblUygulamaBaslik.setFont(new Font("Segoe UI", Font.BOLD,20));
+        lblUygulamaBaslik.setForeground(Color.WHITE);
         
-        JLabel lblAltAciklama = new JLabel("Bağlı Liste Tabanlı Gelir, Gider ve Bütçe Limit Yönetimi");
-        lblAltAciklama.setFont(TemaStili.FONT_ALT_BASLIK);
-        lblAltAciklama.setForeground(new Color(196,184,245));
+        ustBanner.add(lblUygulamaBaslik, BorderLayout.CENTER);
+        add(ustBanner,BorderLayout.NORTH);
         
-        JPanel baslikMetinPaneli = new JPanel(new GridLayout(2,1,0,2));
-        baslikMetinPaneli.setOpaque(false);
-        baslikMetinPaneli.add(lblUygulamaBaslik);
-        baslikMetinPaneli.add(lblAltAciklama);
-        
-        ustBanner.add(baslikMetinPaneli, BorderLayout.WEST);
-        add(ustBanner, BorderLayout.NORTH);
         
         JPanel formPaneli= new JPanel(new GridLayout(2,6,8,8));
         formPaneli.setBorder(BorderFactory.createTitledBorder("Yeni İşlem Ekle"));
