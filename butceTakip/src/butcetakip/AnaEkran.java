@@ -14,6 +14,15 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 public class AnaEkran  extends JFrame{
+    private JLabel lblAktifKullanici;
+    public AnaEkran(String aktifKullanici){
+        this();
+        if(lblAktifKullanici !=null){
+            lblAktifKullanici.setText("Hoş Geldin!" + aktifKullanici);
+            
+        }
+        setTitle("Kişisel Bütçe ve Harcama Takibi - " + aktifKullanici );
+    }
     private ButceLinkedList butcem;
     
     private JTextField txtTutar;
@@ -43,6 +52,7 @@ public class AnaEkran  extends JFrame{
         setLayout(new BorderLayout());
         
         getContentPane().setBackground(TemaStili.LAVANTA_ZEMIN);
+        
         JPanel ustBanner = new JPanel(new BorderLayout());
         ustBanner.setBackground(TemaStili.LACIVERT_KOYU);
         ustBanner.setBorder(new EmptyBorder(14,22,14,22));
@@ -50,11 +60,40 @@ public class AnaEkran  extends JFrame{
         JLabel lblUygulamaBaslik = new JLabel("Kişisel Bütçe ve Harcama Takibi");
         lblUygulamaBaslik.setFont(new Font("Segoe UI", Font.BOLD,20));
         lblUygulamaBaslik.setForeground(Color.WHITE);
+        ustBanner.add(lblUygulamaBaslik, BorderLayout.WEST);
         
-        ustBanner.add(lblUygulamaBaslik, BorderLayout.CENTER);
-        add(ustBanner,BorderLayout.NORTH);
+        JPanel sagKullaniciPaneli= new JPanel(new FlowLayout(FlowLayout.RIGHT,12,0));
+        sagKullaniciPaneli.setOpaque(false);
         
+        lblAktifKullanici= new JLabel("Hoş geldin, Misafir");
+        lblAktifKullanici.setFont(TemaStili.FONT_KALIN);
+        lblAktifKullanici.setForeground(new Color(220,215,250));
         
+        JButton btnCikisYap= new JButton("Çıkış Yap");
+        btnCikisYap.setBackground(TemaStili.MOR_ANA);
+        btnCikisYap.setForeground(Color.WHITE);
+        btnCikisYap.setFont(TemaStili.FONT_KALIN);
+        btnCikisYap.setFocusPainted(false);    
+        btnCikisYap.setBorder(new EmptyBorder(6,14,6,14));
+        btnCikisYap.addActionListener(e->{
+            int onay= JOptionPane.showConfirmDialog(
+                   this,
+                    "Hesaptan çıkış yapmak istiyor musunuz?",
+                    "Çıkış Yap",
+                    JOptionPane.YES_NO_OPTION
+            );
+            if(onay== JOptionPane.YES_NO_OPTION){
+                dispose();
+                new GirisEkrani().setVisible(true);
+            }
+        });
+
+        sagKullaniciPaneli.add(lblAktifKullanici);
+        sagKullaniciPaneli.add(btnCikisYap);
+        ustBanner.add(sagKullaniciPaneli, BorderLayout.EAST);
+        
+        add(ustBanner, BorderLayout.NORTH);
+                
         JPanel formPaneli= new JPanel(new GridLayout(2,6,8,8));
         formPaneli.setBorder(BorderFactory.createTitledBorder("Yeni İşlem Ekle"));
         
