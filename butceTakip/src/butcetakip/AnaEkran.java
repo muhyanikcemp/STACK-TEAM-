@@ -15,14 +15,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 public class AnaEkran  extends JFrame{
     private JLabel lblAktifKullanici;
-    public AnaEkran(String aktifKullanici){
-        this();
-        if(lblAktifKullanici !=null){
-            lblAktifKullanici.setText("Hoş Geldin!" + aktifKullanici);
-            
-        }
-        setTitle("Kişisel Bütçe ve Harcama Takibi - " + aktifKullanici );
-    }
+    
+    
     private ButceLinkedList butcem;
     
     private JTextField txtTutar;
@@ -39,10 +33,19 @@ public class AnaEkran  extends JFrame{
     private KategoriButcePaneli kategoriPaneli;
     
     public AnaEkran(){
+        this("misafir");
+        
+    }
+    public AnaEkran(String aktifKullanici){
         TemaStili.sekmeHazirla();
-        butcem= new ButceLinkedList();
+        butcem= new ButceLinkedList(aktifKullanici);
         arayuzuHazirla();
         tabloyuVeBakiyeyiGuncelle();
+        if(lblAktifKullanici != null){
+            lblAktifKullanici.setText("Hoş Geldin, " + aktifKullanici);
+            
+        }
+        setTitle("Kişisel Bütçe ve Harcama Takibi - " + aktifKullanici);
     }
     private void arayuzuHazirla(){
         setTitle("Kişisel Bütçe ve Harcama Takibi");
@@ -82,7 +85,7 @@ public class AnaEkran  extends JFrame{
                     "Çıkış Yap",
                     JOptionPane.YES_NO_OPTION
             );
-            if(onay== JOptionPane.YES_NO_OPTION){
+            if(onay== JOptionPane.YES_OPTION){
                 dispose();
                 new GirisEkrani().setVisible(true);
             }
