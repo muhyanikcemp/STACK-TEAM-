@@ -15,14 +15,19 @@ import javax.swing.JOptionPane;
 public class ButceLinkedList {
     IslemNode head;
     KategoriNode kategoriHead;
-    String dosyaAdi = "harcamalar.cml";
-    String kategoriDosyaAdi = "kategoriler.cml";
+    String dosyaAdi;
+    String kategoriDosyaAdi;
 
-public ButceLinkedList(){
+public ButceLinkedList(String kullaniciAdi){
+    this.dosyaAdi = "harcamalar_" + kullaniciAdi + ".txt";
+    this.kategoriDosyaAdi = "limitler_" + kullaniciAdi + ".txt";
     this.head= null;
     this.kategoriHead= null;
     this.dosyadanYukle();
     this.kategorileriDosyadanYukle();
+}
+public ButceLinkedList(){
+    this("misafir");
 }
 public void islemEkle(int id,double tutar,String tarih,String kategori, String aciklama,String islemTuru){
     if(tutar <= 0) {
